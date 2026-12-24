@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${edition} ? 'Modifier une offre — StageFlow Lite' : 'Nouvelle offre — StageFlow Lite'"></title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+<main class="container narrow">
+    <a th:href="@{/tuteur}">← Retour à mon espace</a>
+    <p class="eyebrow">PUBLICATION ENTREPRISE</p>
+    <h1 th:text="${edition} ? 'Modifier l’offre' : 'Créer une offre'"></h1>
+    <p>Les nouvelles offres sont enregistrées en brouillon. Vous pourrez ensuite les soumettre pour validation.</p>
+    <form class="form-card" th:object="${offerForm}" method="post"
+          th:action="${edition} ? @{/tuteur/offres/{id}(id=${offerId})} : @{/tuteur/offres}">
+        <label for="title">Titre</label><input id="title" th:field="*{title}" maxlength="160" required>
+        <p class="field-error" th:errors="*{title}"></p>
+        <label for="description">Description</label><textarea id="description" th:field="*{description}" rows="5" maxlength="4000" required></textarea>
+        <p class="field-error" th:errors="*{description}"></p>
+        <label for="filiere">Filière ciblée</label><input id="filiere" th:field="*{filiere}" maxlength="100" placeholder="Ex. Informatique" required>
+        <p class="field-error" th:errors="*{filiere}"></p>
+        <div class="form-row">
+            <div><label for="durationWeeks">Durée (semaines)</label><input id="durationWeeks" type="number" th:field="*{durationWeeks}" min="1" max="104" required></div>
+            <div><label for="positions">Nombre de postes</label><input id="positions" type="number" th:field="*{positions}" min="1" max="100" required></div>
+        </div>
+        <p class="field-error" th:errors="*{durationWeeks}"></p><p class="field-error" th:errors="*{positions}"></p>
+        <label for="location">Lieu</label><input id="location" th:field="*{location}" maxlength="120" required>
+        <p class="field-error" th:errors="*{location}"></p>
+        <button type="submit" th:text="${edition} ? 'Enregistrer les modifications' : 'Enregistrer le brouillon'"></button>
+    </form>
+</main>
+</body>
+</html>

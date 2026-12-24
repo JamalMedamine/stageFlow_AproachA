@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titre} + ' — StageFlow Lite'"></title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+<main class="container narrow">
+    <a th:href="@{/dashboard}">← Retour à mon espace</a><p class="eyebrow">JOURNAL D'AUDIT</p><h1 th:text="${titre}"></h1>
+    <p class="muted" th:if="${#lists.isEmpty(entries)}">Aucun changement enregistré.</p>
+    <div class="table-wrap" th:unless="${#lists.isEmpty(entries)}">
+        <table><thead><tr><th>Date</th><th>Ancien statut</th><th>Nouveau statut</th><th>Modifié par</th></tr></thead>
+            <tbody><tr th:each="entry : ${entries}">
+                <td th:text="${#temporals.format(entry.changedAt, 'dd/MM/yyyy HH:mm')}"></td>
+                <td th:text="${entry.oldStatus == null ? '—' : @statusLabels.label(entry.oldStatus)}"></td>
+                <td th:text="${@statusLabels.label(entry.newStatus)}"></td>
+                <td th:text="${entry.actor.displayName}"></td>
+            </tr></tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

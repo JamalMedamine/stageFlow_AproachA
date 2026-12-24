@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Connexion — StageFlow Lite</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="login-page">
+<main class="login-card">
+    <a class="brand" th:href="@{/login}">StageFlow <span>Lite</span></a>
+    <h1>Bienvenue</h1>
+    <p>Connectez-vous pour suivre les stages de votre filière.</p>
+    <p class="notice error-notice" th:if="${param.error}">Identifiant ou mot de passe incorrect.</p>
+    <p class="notice" th:if="${param.deconnexion}">Vous êtes déconnecté.</p>
+    <form th:action="@{/login}" method="post">
+        <label for="username">Identifiant</label>
+        <input id="username" name="username" autocomplete="username" required autofocus>
+        <label for="password">Mot de passe</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button type="submit">Se connecter</button>
+    </form>
+    <p class="muted">Comptes de démonstration disponibles pour chaque rôle.</p>
+</main>
+</body>
+</html>

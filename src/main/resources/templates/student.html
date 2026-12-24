@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Espace étudiant — StageFlow Lite</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+<main class="container">
+    <p class="eyebrow">ESPACE ÉTUDIANT · <span th:text="${account.filiere}"></span></p>
+    <h1>Bonjour <span th:text="${account.displayName}"></span></h1>
+    <p class="notice" role="status" th:if="${message}" th:text="${message}"></p>
+
+    <section aria-labelledby="offers-heading">
+        <div class="section-heading">
+            <div><p class="eyebrow">À DÉCOUVRIR</p><h2 id="offers-heading">Offres publiées</h2></div>
+        </div>
+        <form class="search-form" method="get" th:action="@{/etudiant}">
+            <div><label for="recherche">Mot-clé</label><input id="recherche" name="recherche" th:value="${recherche}" placeholder="Ex. développement"></div>
+            <div><label for="lieu">Lieu</label><input id="lieu" name="lieu" th:value="${lieu}" placeholder="Ex. Rabat"></div>
+            <button type="submit">Rechercher</button>
+            <a class="button secondary" th:href="@{/etudiant}">Effacer</a>
+        </form>
+        <p class="muted" th:if="${#lists.isEmpty(offers)}">Aucune offre publiée ne correspond à votre recherche.</p>
+        <div class="card-grid">
+            <article class="card" th:each="offer : ${offers}">
+                <div class="card-top"><span class="badge published">Publiée</span><span class="muted" th:text="${offer.filiere}"></span></div>
+                <h3 th:text="${offer.title}"></h3>
+                <p th:text="${offer.description}"></p>
+                <dl class="facts">
+                    <div><dt>Entreprise</dt><dd th:text="${offer.tutor.companyName}"></dd></div>
+                    <div><dt>Lieu</dt><dd th:text="${offer.location}"></dd></div>
+                    <div><dt>Durée</dt><dd><span th:text="${offer.durationWeeks}"></span> semaines</dd></div>
+                    <div><dt>Postes</dt><dd th:text="${offer.positions}"></dd></div>
+                </dl>
+                <form th:action="@{/etudiant/offres/{id}/candidater(id=${offer.id})}" method="post">
+                    <label th:for="${'lettre-' + offer.id}">Lettre de motivation</label>
+                    <textarea th:id="${'lettre-' + offer.id}" name="lettre" rows="4" maxlength="5000" required
+                              placeholder="Présentez votre motivation pour cette offre."></textarea>
+                    <button type="submit">Candidater</button>
+                </form>
+                <a class="history-link" th:href="@{/historique/offre/{id}(id=${offer.id})}">Voir l'historique</a>
+            </article>
+        </div>
+    </section>
+
+    <section class="section-spaced" aria-labelledby="applications-heading">
+        <p class="eyebrow">SUIVI PERSONNEL</p><h2 id="applications-heading">Mes candidatures</h2>
+        <p class="muted">Jusqu'à 5 candidatures actives à la fois.</p>
+        <p class="muted" th:if="${#lists.isEmpty(applications)}">Vous n'avez pas encore candidaté.</p>
+        <div class="table-wrap" th:unless="${#lists.isEmpty(applications)}">
+            <table>
+                <thead><tr><th>Offre</th><th>Entreprise</th><th>Statut</th><th>Actions</th></tr></thead>
+                <tbody>
+                <tr th:each="candidature : ${applications}">
+                    <td th:text="${candidature.offer.title}"></td>
+                    <td th:text="${candidature.offer.tutor.companyName}"></td>
+                    <td><span class="badge" th:text="${@statusLabels.label(candidature.status.name())}"></span></td>
+                    <td class="actions">
+                        <form th:if="${candidature.status.name() == 'SELECTED'}"
+                              th:action="@{/etudiant/candidatures/{id}/accepter(id=${candidature.id})}" method="post">
+                            <button type="submit">Accepter le stage</button>
+                        </form>
+                        <form th:if="${candidature.status.name() != 'SELECTED' and candidature.status.name() != 'ACCEPTED' and candidature.status.name() != 'WITHDRAWN'}"
+                              th:action="@{/etudiant/candidatures/{id}/retirer(id=${candidature.id})}" method="post">
+                            <button class="secondary" type="submit">Retirer</button>
+                        </form>
+                        <a th:href="@{/historique/candidature/{id}(id=${candidature.id})}">Historique</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>

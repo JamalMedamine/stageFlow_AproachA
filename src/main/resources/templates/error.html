@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Erreur — StageFlow Lite</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+<main class="container narrow">
+    <p class="eyebrow">ERREUR <span th:text="${code}"></span></p><h1>Action impossible</h1>
+    <p class="notice error-notice" role="alert" th:text="${message}"></p>
+    <a class="button" th:href="@{/dashboard}">Retour à mon espace</a>
+</main>
+</body>
+</html>
